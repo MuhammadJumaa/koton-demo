@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8e4dd">
+  <title>Koton Sanal Mağaza — Prototip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="looks.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="store" aria-label="3D Koton mağazası"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="hover-label" id="hover-label" aria-hidden="true"><b></b><span></span></div>
+
+  <header class="topbar">
+    <button class="link" id="close-focus" hidden>Kapat</button>
+    <button class="try-look" id="open-look" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>Kombini Dene</button>
+    <div class="brand" aria-label="Koton Sanal Mağaza">
+      <span class="logo"><img class="logo-black" src="brand/koton-logo.svg" alt="Koton"><img class="logo-white" src="brand/koton-logo-white.svg" alt=""></span>
+      <span class="sub">SANAL MAĞAZA</span>
+    </div>
+    <button class="bag" id="open-cart" aria-label="Sepeti aç">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span class="badge" id="cart-count" hidden>0</span>
+    </button>
+  </header>
+
+  <nav class="zones" id="zones" aria-label="Mağaza bölümleri"></nav>
+  <div class="hint" id="hint">Bir bölüm seçin, ürüne dokunun · sürükleyerek gezinin</div>
+
+  <!-- product focus view -->
+  <section class="focus" id="focus" hidden aria-label="Ürün detayı">
+    <div class="viewer">
+      <div class="thumbs" id="thumbs" role="tablist" aria-label="Ürün açısı"></div>
+      <button class="nav-arrow prev" id="prev" aria-label="Önceki ürün">‹</button>
+      <div class="stage" id="stage"><canvas id="stage-canvas" width="512" height="768"></canvas></div>
+      <button class="nav-arrow next" id="next" aria-label="Sonraki ürün">›</button>
+      <div class="counter" id="counter"></div>
+    </div>
+    <aside class="panel" id="panel">
+      <div class="cat" id="p-cat"></div>
+      <h1 id="p-name"></h1>
+      <div class="price" id="p-price"></div>
+      <div class="colour" id="p-colour"></div>
+      <button class="look-link" id="p-look" hidden>Bu ürünle kombini dene →</button>
+      <a class="pdp-link" id="p-link" target="_blank" rel="noopener" hidden>koton.com'da ürün sayfası ↗</a>
+      <div class="size-head"><span>Beden seçin</span><span id="p-size-system"></span></div>
+      <div class="sizes" id="p-sizes"></div>
+      <button class="add" id="add-to-cart">Sepete Ekle</button>
+      <p class="proto-note">Prototip görsel. Gerçek ürün fotoğrafları (ön / arka / yan) ile değiştirilecek.</p>
+    </aside>
+  </section>
+
+  <!-- cart drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="cart" id="cart" aria-label="Sepet" hidden>
+    <div class="cart-head">
+      <h2>Sepetim</h2>
+      <button class="link" id="close-cart">Kapat</button>
+    </div>
+    <div class="cart-lines" id="cart-lines"></div>
+    <div class="cart-foot" id="cart-foot">
+      <div class="row"><span>Ara toplam</span><span id="subtotal"></span></div>
+      <div class="row saving" id="saving-row"><span>Kampanya indirimi</span><span id="saving"></span></div>
+      <p class="cart-note">Kargo ve ödeme koton.com'da hesaplanır.</p>
+      <button class="add" id="checkout">Ödemeye Geç</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="loader" id="loader"><img class="loader-logo" src="brand/koton-logo.svg" alt="Koton"><span>Mağaza hazırlanıyor…</span></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
