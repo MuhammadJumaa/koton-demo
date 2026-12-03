@@ -148,6 +148,9 @@ body.focus-open .top-actions { opacity: 0; pointer-events: none; }
   .vt__edge, .vt__hint { display: none; }
   .vt__pill { left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); width: auto; height: 58px; transform: none; border-radius: 10px; }
   .vt__pill-in { gap: 10px; padding: 0 8px 0 9px; }
+  .vt__pill-text b { font-size: 12.5px; }
+  .vt__pill-text span { font-size: 12px; }
+  .vt__pill { max-width: 520px; margin: 0 auto; }
   .vt__pill-thumb { width: 42px; height: 42px; }
   .vt__pill-add { height: 42px; padding: 0 14px; border-radius: 8px; font-size: 13px; }
   .vt__dlg { place-items: end center; padding: 0; }
