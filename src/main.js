@@ -1,5 +1,6 @@
-import { PRODUCTS, ZONES, CATEGORY_LABEL, LOOKS, formatTRY } from './products.js';
+import { PRODUCTS, ZONES, CATEGORY_LABEL, LOOKS, TRYON, formatTRY } from './products.js';
 import { createTryLook } from './looks.js';
+import { createTryOn } from './tryon.js';
 import { productViews, photoViews } from './garments.js';
 import { createStore } from './scene.js';
 
@@ -11,7 +12,7 @@ const CART_KEY = 'koton-vs-cart';
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { cart = []; }
 const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* storage blocked */ } };
-const bySku = Object.fromEntries(PRODUCTS.map((p) => [p.sku, p]));
+const bySku = Object.fromEntries([...PRODUCTS, ...TRYON].map((p) => [p.sku, p]));
 const unitPrice = (p) => p.salePrice ?? p.price;
 
 let toastTimer;
@@ -33,11 +34,13 @@ function addToCart(p, size, { quiet = false } = {}) {
   badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
   if (!quiet) toast(`Sepete eklendi · ${p.name}, ${size}`);
   tryLook?.refreshCount();
+  tryOn?.refreshCount();
 }
 
 const thumbCache = {};
 function thumbURL(sku) {
   if (thumbCache[sku]) return thumbCache[sku];
+  if (bySku[sku]?.thumb) return bySku[sku].thumb; // try-on demo jackets ship their own thumbnail
   const c = document.createElement('canvas'); c.width = 128; c.height = 192;
   c.getContext('2d').drawImage(VIEWS[sku].front, 0, 0, 128, 192);
   return (thumbCache[sku] = c.toDataURL());
@@ -58,6 +61,7 @@ function renderCart() {
   let subtotal = 0, saving = 0;
   cart.forEach((l, i) => {
     const p = bySku[l.sku];
+    if (!p) return; // a line from an older catalogue
     subtotal += unitPrice(p) * l.qty;
     if (p.salePrice) saving += (p.price - p.salePrice) * l.qty;
     const el = document.createElement('div');
@@ -90,8 +94,9 @@ function renderCart() {
 function openCart() { $('cart').hidden = false; $('scrim').hidden = false; store?.setPaused(true); }
 function closeCart() {
   $('cart').hidden = true; $('scrim').hidden = true;
-  if (!focusState && !tryLook?.isOpen) store?.setPaused(false);
+  if (!focusState && !tryLook?.isOpen && !tryOn?.isOpen) store?.setPaused(false);
   tryLook?.refreshCount();
+  tryOn?.refreshCount();
 }
 $('open-cart').onclick = openCart;
 $('close-cart').onclick = closeCart;
@@ -272,7 +277,7 @@ stage.addEventListener('pointerup', endDrag);
 stage.addEventListener('pointercancel', endDrag);
 
 window.addEventListener('keydown', (e) => {
-  if (tryLook?.isOpen) { if (e.key === 'Escape' && !$('cart').hidden) closeCart(); return; }
+  if (tryLook?.isOpen || tryOn?.isOpen) { if (e.key === 'Escape' && !$('cart').hidden) closeCart(); return; }
   if (e.key === 'Escape') { if (!$('cart').hidden) closeCart(); else if (focusState) closeFocus(); else store.goTo('store'); }
   if (!focusState || !$('cart').hidden) return;
   if (e.key === 'ArrowRight') stepProduct(1);
@@ -327,6 +332,21 @@ function openLook(i = 0) {
   dismissHint();
 }
 $('open-look').addEventListener('click', () => openLook(0));
+
+// ---------- "Sanal Deneme" (virtual try-on) popup ----------
+let tryOn = null;
+function openTryOn() {
+  if (!store) return; // still loading
+  tryOn ??= createTryOn({
+    products: TRYON, addToCart,
+    cartCount: () => cart.reduce((n, l) => n + l.qty, 0),
+    openCart: () => { openCart(); $('close-cart').focus(); },
+    onOpenChange: (on) => { if (on) store?.setPaused(true); else if (!focusState) store?.setPaused(false); },
+  });
+  tryOn.open();
+  dismissHint();
+}
+$('open-tryon').addEventListener('click', openTryOn);
 
 // ---------- boot ----------
 let store;

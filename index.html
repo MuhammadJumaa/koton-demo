@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="looks.css">
+  <link rel="stylesheet" href="tryon.css">
   <script type="importmap">
     {
       "imports": {
@@ -26,7 +27,10 @@
 
   <header class="topbar">
     <button class="link" id="close-focus" hidden>Kapat</button>
-    <button class="try-look" id="open-look" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>Kombini Dene</button>
+    <div class="top-actions">
+      <button class="try-look" id="open-look" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>Kombini Dene</button>
+      <button class="try-look try-on" id="open-tryon" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>Sanal Deneme</button>
+    </div>
     <div class="brand" aria-label="Koton Sanal Mağaza">
       <span class="logo"><img class="logo-black" src="brand/koton-logo.svg" alt="Koton"><img class="logo-white" src="brand/koton-logo-white.svg" alt=""></span>
       <span class="sub">SANAL MAĞAZA</span>

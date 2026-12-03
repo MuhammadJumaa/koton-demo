@@ -61,5 +61,15 @@ export const LOOKS = [
   { name: 'Akşam Planı', main: 'er-ceket-04', pin: [40, 27], with: ['er-gomlek-02', 'dn-baggy-06'] },
 ];
 
+// "Sanal Deneme" (virtual try-on) demo jackets. The model plates and packshots in img/tryon/ are
+// pre-rendered demo images: these four jackets are not koton.com products (no `url`).
+// box = packshot crop in img/tryon/sheet.webp (x, y, width, height on the 2048×2048 sheet).
+export const TRYON = [
+  p('vt-alpine', 'erkek', 'puffer', 'Alpine Şişme Mont', '#c9d2d6', 'Buz Grisi', 2799.99, null, TOP_SIZES, [4, 6, 8, 6, 3], { demo: true, box: [134, 79, 760, 863], thumb: 'img/tryon/thumb-0.webp' }),
+  p('vt-ridge', 'erkek', 'jacket', 'Ridge Polar Ceket', '#7c9a80', 'Adaçayı', 1599.99, null, TOP_SIZES, [4, 6, 8, 6, 3], { demo: true, box: [1138, 79, 790, 863], thumb: 'img/tryon/thumb-1.webp' }),
+  p('vt-drift', 'erkek', 'jacket', 'Drift Yağmurluk', '#c8cacc', 'Açık Gri', 2199.99, null, TOP_SIZES, [4, 6, 8, 6, 3], { demo: true, box: [137, 1024, 748, 901], thumb: 'img/tryon/thumb-2.webp' }),
+  p('vt-harbor', 'erkek', 'parka', 'Harbor Parka', '#1d2638', 'Lacivert', 3299.99, null, TOP_SIZES, [4, 6, 8, 6, 3], { demo: true, box: [1146, 1011, 776, 966], thumb: 'img/tryon/thumb-3.webp' }),
+];
+
 export const formatTRY = (n) =>
   new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', minimumFractionDigits: 2 }).format(n);
